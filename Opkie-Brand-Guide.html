@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Opkie Brand &amp; Style Guide · SSOT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unna:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-navy: #0F2042;
+    --opkie-blue: #20466F;
+    --gold: #E8C96E;
+    --opkie-yellow: #FFD147;
+    --white: #FFFFFF;
+    --off-white: #F1F2F2;
+    --sage: #929C92;
+    --black: #000000;
+
+    /* Semantic: Do/Don't */
+    --do-green: #8FCF6A;
+    --dont-red: #E47B6C;
+
+    --font-serif: 'Unna', Georgia, serif;
+    --font-sans: 'Poppins', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--deep-navy);
+    color: var(--off-white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── Top navigation ───────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 32, 66, 0.92);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid rgba(232, 201, 110, 0.18);
+  }
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--white);
+  }
+  .topbar-brand .brand-logo { height: 26px; width: auto; }
+  .topbar-brand .brand-divider {
+    height: 18px;
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+  .topbar nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .topbar nav a {
+    color: var(--off-white);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+  .topbar nav a:hover { color: var(--gold); }
+  .topbar-meta {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--sage);
+    white-space: nowrap;
+  }
+
+  /* ─── Section framing ─────────────────────── */
+  section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  h1.page-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  h1.page-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .page-lede {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 62ch;
+    color: var(--off-white);
+    opacity: 0.85;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 3.6vw, 44px);
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.005em;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-top: 48px;
+    margin-bottom: 20px;
+  }
+
+  /* ─── Hero ─────────────────────────────────── */
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(232, 201, 110, 0.08), transparent 55%),
+      radial-gradient(ellipse at 15% 90%, rgba(32, 70, 111, 0.35), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-kicker {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(60px, 11vw, 156px);
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+  }
+  .hero-meta div {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+  .hero-meta div strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* ─── Meta block (AI context / SSOT header) ─── */
+  .meta-block {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px 96px;
+  }
+  .meta-card {
+    background: linear-gradient(135deg, rgba(32, 70, 111, 0.35) 0%, rgba(15, 32, 66, 0.6) 100%);
+    border: 1px solid rgba(232, 201, 110, 0.22);
+    border-radius: 16px;
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .meta-card::before {
+    content: 'SSOT';
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 56px;
+    color: rgba(232, 201, 110, 0.1);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  .meta-card-label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .meta-card h2 {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .meta-rows {
+    display: grid;
+    gap: 14px;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .meta-row:last-child { border-bottom: none; }
+  .meta-row dt {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    padding-top: 3px;
+  }
+  .meta-row dd {
+    color: var(--off-white);
+    opacity: 0.92;
+  }
+  .meta-row dd ul.debug-index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+  .meta-row dd ul.debug-index li {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 2px 0;
+  }
+  .meta-row dd ul.debug-index li a {
+    color: var(--gold);
+    font-family: 'SF Mono', ui-monospace, monospace;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(232, 201, 110, 0.12);
+    transition: all 0.15s ease;
+    margin-right: 8px;
+  }
+  .meta-row dd ul.debug-index li a:hover {
+    background: var(--gold);
+    color: var(--deep-navy);
+  }
+  @media (max-width: 900px) {
+    .meta-row { grid-template-columns: 1fr; gap: 6px; }
+    .meta-card::before { display: none; }
+    .meta-row dd ul.debug-index { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Logo Usage ──────────────────────────── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) { .logo-grid { grid-template-columns: 1fr; } }
+
+  .logo-group h3 { margin-top: 0; margin-bottom: 20px; }
+
+  .logo-tile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .logo-tile {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    position: relative;
+  }
+  .logo-tile svg { width: 80%; height: auto; max-height: 60%; }
+  .logo-tile.mark svg { width: 52%; max-height: 52%; }
+  .logo-tile.bg-navy { background: var(--deep-navy); }
+  .logo-tile.bg-deep { background: #081429; }
+  .logo-tile.bg-white { background: var(--white); }
+  .logo-tile.bg-offwhite { background: var(--off-white); }
+  .logo-tile-label {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-weight: 600;
+  }
+  .logo-tile.bg-navy .logo-tile-label,
+  .logo-tile.bg-deep .logo-tile-label { color: var(--white); }
+  .logo-tile.bg-white .logo-tile-label,
+  .logo-tile.bg-offwhite .logo-tile-label { color: var(--deep-navy); }
+
+  /* ─── Generic rules table (for Logo variants / Spacing / etc.) ─── */
+  .rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    background: rgba(32, 70, 111, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .rules-table th {
+    text-align: left;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .rules-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+    font-size: 14px;
+    color: var(--off-white);
+    line-height: 1.55;
+  }
+  .rules-table tr:last-child td { border-bottom: none; }
+  .rules-table td:first-child {
+    font-weight: 600;
+    color: var(--white);
+    width: 28%;
+  }
+  .mono {
+    font-family: 'SF Mono', ui-monospace, 'Menlo', monospace;
+    font-size: 12px;
+    background: rgba(232, 201, 110, 0.12);
+    color: var(--gold);
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* ─── Do / Do Not ─────────────────────────── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  @media (max-width: 720px) { .do-dont { grid-template-columns: 1fr; } }
+  .rule-col {
+    background: rgba(32, 70, 111, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rule-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+  }
+  .rule-col.do::before { background: var(--do-green); }
+  .rule-col.dont::before { background: var(--dont-red); }
+  .rule-col-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .rule-col-header .check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .rule-col.do .check { background: var(--do-green); color: #0a3216; }
+  .rule-col.dont .check { background: var(--dont-red); color: #4c1610; }
+  .rule-col-header h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--white);
+    margin: 0;
+  }
+  .rule-col.do .rule-col-header h4 { color: var(--do-green); }
+  .rule-col.dont .rule-col-header h4 { color: var(--dont-red); }
+  .rule-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .rule-col li {
+    font-size: 14px;
+    color: var(--off-white);
+    line-height: 1.55;
+    padding: 6px 0 6px 22px;
+    position: relative;
+  }
+  .rule-col.do li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid var(--do-green);
+    border-bottom: 2px solid var(--do-green);
+    transform: rotate(-45deg);
+  }
+  .rule-col.dont li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 14px;
+    width: 10px;
+    height: 2px;
+    background: var(--dont-red);
+  }
+  .rule-col.dont li::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 14px;
+    width: 10px;
+    height: 2px;
+    background: var(--dont-red);
+    transform: rotate(90deg);
+  }
+
+  /* Pending-confirmation treatment: highlights values flagged for review */
+  .pending {
+    background: rgba(255, 209, 71, 0.18);
+    color: var(--opkie-yellow);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    border-bottom: 1px dashed var(--opkie-yellow);
+  }
+  .pending-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(255, 209, 71, 0.08);
+    border-left: 2px solid var(--opkie-yellow);
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+  }
+
+  /* ─── Color Palette ───────────────────────── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) {
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .color-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.25;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .color-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .color-swatch {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    margin-top: auto;
+    margin-bottom: 16px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .color-card .color-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--deep-navy);
+  }
+  .color-card .color-hex {
+    font-size: 13px;
+    color: var(--deep-navy);
+    opacity: 0.7;
+    font-family: 'SF Mono', ui-monospace, monospace;
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+  .color-card .color-role {
+    font-size: 11px;
+    color: var(--opkie-blue);
+    margin-top: 8px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .copy-toast {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--deep-navy);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .color-card.copied .copy-toast {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Typography showcase ─────────────────── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 260px 1fr 1.3fr;
+    gap: 48px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    align-items: start;
+  }
+  .type-row:first-of-type { padding-top: 16px; }
+  .type-row:last-of-type { border-bottom: none; }
+  @media (max-width: 900px) {
+    .type-row { grid-template-columns: 1fr; gap: 16px; }
+  }
+  .type-label .tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .type-label .name {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: var(--white);
+    font-weight: 400;
+  }
+  .type-label.italic .name { font-style: italic; color: var(--gold); }
+  .type-label.sans .name {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+  }
+  .type-label.sans-regular .name {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 26px;
+  }
+  .type-label.caps .name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .type-showcase {
+    font-size: 120px;
+    line-height: 0.9;
+    color: var(--white);
+  }
+  .type-showcase.serif { font-family: var(--font-serif); }
+  .type-showcase.serif-italic { font-family: var(--font-serif); font-style: italic; color: var(--gold); }
+  .type-showcase.sans-bold { font-family: var(--font-sans); font-weight: 700; }
+  .type-showcase.sans { font-family: var(--font-sans); font-weight: 400; }
+  .type-showcase.caps { font-family: var(--font-sans); font-weight: 600; text-transform: uppercase; font-size: 88px; }
+
+  .type-specimen {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--off-white);
+    letter-spacing: 0.02em;
+  }
+  .type-specimen.serif { font-family: var(--font-serif); }
+  .type-specimen.serif-italic { font-family: var(--font-serif); font-style: italic; color: var(--gold); }
+  .type-specimen.sans-bold { font-family: var(--font-sans); font-weight: 700; }
+  .type-specimen.sans { font-family: var(--font-sans); font-weight: 400; }
+  .type-specimen.caps { font-family: var(--font-sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; font-size: 15px; }
+  .type-specimen div { margin-bottom: 5px; }
+
+  /* ─── Type usage tables (desktop + mobile side by side) ─── */
+  .usage-tables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  @media (max-width: 1000px) { .usage-tables { grid-template-columns: 1fr; } }
+  .usage-table-wrapper {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(32, 70, 111, 0.18);
+  }
+  .usage-table-header {
+    padding: 18px 22px;
+    background: rgba(32, 70, 111, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .usage-table-header span { color: var(--white); opacity: 0.5; font-size: 10px; }
+  table.usage {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.usage th, table.usage td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+  }
+  table.usage th {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--sage);
+    background: rgba(0, 0, 0, 0.15);
+  }
+  table.usage tbody tr:last-child td { border-bottom: none; }
+  table.usage td strong {
+    color: var(--white);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+  }
+  table.usage td em {
+    color: var(--gold);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 14px;
+  }
+  table.usage td span.nums {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ─── Type page example ───────────────────── */
+  .type-example {
+    margin-top: 24px;
+    background: var(--deep-navy);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 7px,
+      rgba(232, 201, 110, 0.09) 7px,
+      rgba(232, 201, 110, 0.09) 8px
+    );
+  }
+  .type-example-pre {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .type-example h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 52px);
+    text-align: center;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .type-example h5 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(32px, 4vw, 52px);
+    text-align: center;
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 44px;
+  }
+  .type-example h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 14px;
+    max-width: 56ch;
+  }
+  .type-example p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--off-white);
+    max-width: 56ch;
+    margin-bottom: 14px;
+  }
+  .type-example-note {
+    position: absolute;
+    right: 36px;
+    bottom: 36px;
+    background: #FFF0A3;
+    color: var(--deep-navy);
+    padding: 18px 20px;
+    width: 230px;
+    transform: rotate(3.5deg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    border-radius: 2px;
+  }
+  .type-example-note strong {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .type-example-note span {
+    font-size: 12px;
+    line-height: 1.45;
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .type-example-note { position: static; margin: 24px auto 0; transform: none; width: 100%; }
+  }
+
+  /* ─── Callout / note ──────────────────────── */
+  .note {
+    background: rgba(232, 201, 110, 0.1);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--off-white);
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+
+  /* ─── Layout & Spacing ───────────────────── */
+  .layout-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    margin-top: 24px;
+    margin-bottom: 32px;
+    align-items: end;
+  }
+  @media (max-width: 900px) { .layout-top { grid-template-columns: 1fr; } }
+
+  .grid-visual {
+    background: linear-gradient(135deg, #182f5a 0%, #0F2042 100%);
+    border-radius: 12px;
+    padding: 40px 28px 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .grid-visual-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .grid-visual-header .label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .grid-visual-header .meta {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .grid-columns {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+    height: 200px;
+  }
+  .grid-col {
+    background: linear-gradient(180deg, rgba(232,201,110,0.18), rgba(32,70,111,0.28));
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .breakpoint-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  @media (max-width: 900px) { .breakpoint-grid { grid-template-columns: 1fr; } }
+  .breakpoint-card {
+    background: var(--opkie-blue);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .breakpoint-card h4 {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .breakpoint-card .range {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .breakpoint-card dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    font-size: 12px;
+  }
+  .breakpoint-card dt {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  .breakpoint-card dd {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .gutter-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--gold);
+    max-width: 36ch;
+    padding-left: 20px;
+    border-left: 2px solid var(--gold);
+    margin-top: 32px;
+  }
+
+  /* ─── Buttons section ─────────────────────── */
+  .button-config {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding: 22px 28px;
+    background: rgba(32, 70, 111, 0.25);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .button-config { grid-template-columns: 1fr; } }
+  .button-config-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .button-config-values {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .button-config-values div {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+  }
+  .button-config-values div strong {
+    color: var(--white);
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    font-weight: 600;
+  }
+
+  .button-row {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .button-row.on-dark-surface {
+    background: var(--deep-navy);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .button-row-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 24px;
+  }
+  .button-row.on-dark-surface .button-row-label {
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .button-row-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .opkie-btn {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 16px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    text-align: center;
+    line-height: 1.2;
+    min-width: 190px;
+  }
+  /* ─── Surface-aware button system ───────────────────────────
+     Each button role reads from CSS custom properties that flip
+     based on whether the button sits on a light or dark surface.
+     Container adds .on-dark to invert the tokens.
+  ───────────────────────────────────────────────────────────── */
+
+  /* Default (light-surface) tokens */
+  :root {
+    /* Primary — solid, high-weight */
+    --btn-primary-bg:        var(--deep-navy);
+    --btn-primary-fg:        var(--off-white);
+    --btn-primary-bg-hover:  var(--gold);
+    --btn-primary-fg-hover:  var(--deep-navy);
+
+    /* Ghost — always transparent; foreground flips */
+    --btn-ghost-fg:          var(--deep-navy);
+
+    /* Tertiary — gold CTA */
+    --btn-tertiary-bg:        var(--gold);
+    --btn-tertiary-fg:        var(--deep-navy);
+    --btn-tertiary-bg-hover:  var(--deep-navy);
+    --btn-tertiary-fg-hover:  var(--gold);
+  }
+
+  /* Dark-surface overrides — add .on-dark to the containing element */
+  .on-dark {
+    /* Primary flips to light fill so it's visible against navy */
+    --btn-primary-bg:        var(--off-white);
+    --btn-primary-fg:        var(--deep-navy);
+    /* hover stays gold — gold works against any surface */
+
+    /* Ghost foreground becomes white */
+    --btn-ghost-fg:          var(--white);
+
+    /* Tertiary hover flips to off-white fill so it's visible against navy */
+    --btn-tertiary-bg-hover: var(--off-white);
+    --btn-tertiary-fg-hover: var(--deep-navy);
+  }
+
+  .opkie-btn.primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+  }
+  .opkie-btn.primary:hover,
+  .opkie-btn.primary:active {
+    background: var(--btn-primary-bg-hover);
+    color: var(--btn-primary-fg-hover);
+  }
+
+  /* Ghost button — ALWAYS transparent background.
+     Text + border adapt to surface via --btn-ghost-fg. Hover fills with gold. */
+  .opkie-btn.secondary {
+    background: transparent;
+    color: var(--btn-ghost-fg);
+    border-color: var(--btn-ghost-fg);
+  }
+  .opkie-btn.secondary:hover,
+  .opkie-btn.secondary:active {
+    color: var(--deep-navy);
+    border-color: var(--gold);
+    /* Gold fill via inset box-shadow keeps `background` literally transparent */
+    box-shadow: inset 0 0 0 999px var(--gold);
+  }
+
+  .opkie-btn.tertiary {
+    background: var(--btn-tertiary-bg);
+    color: var(--btn-tertiary-fg);
+  }
+  .opkie-btn.tertiary:hover,
+  .opkie-btn.tertiary:active {
+    background: var(--btn-tertiary-bg-hover);
+    color: var(--btn-tertiary-fg-hover);
+  }
+
+  .button-state-tables {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 900px) { .button-state-tables { grid-template-columns: 1fr; } }
+  .state-table {
+    background: rgba(32, 70, 111, 0.22);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .state-table-title {
+    padding: 13px 16px;
+    background: rgba(0,0,0,0.22);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .state-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .state-table th, .state-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .state-table th {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+  }
+  .state-table td { color: var(--white); font-weight: 500; }
+  .state-table tbody tr:last-child td { border-bottom: none; }
+  .state-table td:first-child {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  /* Subgroup separator rows inside state tables */
+  .state-table td.state-subgroup {
+    background: rgba(0,0,0,0.25);
+    color: var(--sage) !important;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+  }
+
+  /* ─── AI section highlight ──────────────── */
+  #ai-notes .page-title::before {
+    content: '◆';
+    display: inline-block;
+    margin-right: 20px;
+    color: var(--gold);
+    font-size: 0.5em;
+    vertical-align: middle;
+    transform: translateY(-0.15em);
+  }
+
+  /* ─── Footer ─────────────────────────────── */
+  footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .footer-logo { height: 28px; width: auto; opacity: 0.85; }
+
+  ::selection { background: var(--gold); color: var(--deep-navy); }
+
+  @media (max-width: 768px) {
+    .topbar-inner { padding: 14px 20px; }
+    .topbar nav { display: none; }
+    section { padding: 64px 20px; }
+    .meta-block { padding: 0 20px 64px; }
+    .meta-card { padding: 28px 24px; }
+    .hero { padding: 80px 20px; }
+    .type-example { padding: 40px 20px; }
+    .button-row { padding: 32px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ╭──────────────────────── LOGO SYMBOLS ────────────────────────╮ -->
+<!-- All 8 Opkie logo assets inlined as SVG symbols for clean reuse -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Full wordmark · Asset 1: Opkie blue + Opkie yellow -->
+    <symbol id="logo-wordmark-blue" viewBox="0 0 618.22 230.61">
+      <path fill="#20466F" d="M124.79,90.27c-3.44-8.19-8.19-15.36-14.24-21.54-6.08-6.18-13.11-11.03-21.17-14.6-8.09-3.57-16.61-5.35-25.63-5.35s-17.57,1.78-25.63,5.35c-6.21,2.74-11.76,6.21-16.78,10.47l24.24,24.28c1.72-1.19,3.53-2.21,5.48-3.07,4-1.75,8.22-2.61,12.68-2.61s8.65.86,12.65,2.61c4,1.78,7.47,4.19,10.47,7.23,2.97,3.04,5.32,6.57,7.04,10.64,1.68,4.03,2.54,8.36,2.54,12.92s-.86,9.12-2.54,13.21c-1.72,4.1-4.06,7.66-7.04,10.74-3.01,3.04-6.44,5.45-10.37,7.2-3.93,1.75-8.19,2.64-12.75,2.64s-8.85-.89-12.75-2.64c-1.92-.86-3.73-1.88-5.45-3.04l-24.24,24.24c4.99,4.26,10.5,7.76,16.61,10.47,7.96,3.57,16.55,5.35,25.83,5.35s17.84-1.78,25.8-5.35c7.96-3.53,14.93-8.42,21.01-14.6,6.04-6.14,10.8-13.38,14.24-21.7,3.44-8.29,5.15-17.21,5.15-26.69s-1.72-17.97-5.15-26.16Z"/>
+      <path fill="#20466F" d="M145.21,230.61V51.27h36.96v15.63c3.8-5.62,8.72-10.05,14.76-13.27,6.04-3.22,13.6-4.84,22.7-4.84s17.73,1.7,25.42,5.08c7.69,3.39,14.3,8.15,19.84,14.26,5.54,6.12,9.84,13.31,12.9,21.58,3.06,8.27,4.59,17.36,4.59,27.28s-1.53,18.77-4.59,27.04c-3.06,8.27-7.32,15.38-12.78,21.33-5.46,5.95-12.03,10.63-19.72,14.01-7.69,3.39-16.16,5.09-25.42,5.09s-16.91-1.57-22.94-4.71c-6.04-3.14-10.96-7.44-14.76-12.9v63.75h-36.96ZM182.17,112.29v9.18c.5,3.64,1.57,7.11,3.23,10.42,1.65,3.31,3.85,6.12,6.57,8.43,2.73,2.32,5.87,4.18,9.43,5.58,3.55,1.41,7.48,2.11,11.78,2.11,4.8,0,9.09-.83,12.9-2.48,3.8-1.65,7.03-3.88,9.67-6.7,2.64-2.81,4.71-6.11,6.2-9.92,1.49-3.8,2.23-7.77,2.23-11.91s-.71-8.39-2.11-12.28c-1.41-3.88-3.47-7.27-6.2-10.17-2.73-2.89-6-5.17-9.8-6.82-3.81-1.65-8.1-2.48-12.9-2.48-8.6,0-15.71,2.6-21.33,7.81-5.62,5.21-8.85,11.62-9.68,19.22Z"/>
+      <path fill="#20466F" d="M297.01,51.27h36.96v47.13h9.18l29.52-47.13h44.9l-40.18,64.49,46.14,66.48h-47.62l-32-49.11h-9.92v49.11h-36.96V51.27Z"/>
+      <path fill="#20466F" d="M429.96,51.27h36.96v130.97h-36.96V51.27Z"/>
+      <path fill="#20466F" d="M519.5,124.94c1.32,7.77,4.71,14.1,10.17,18.97,5.46,4.88,12.48,7.32,21.08,7.32,5.29,0,10.17-1.32,14.64-3.97,4.46-2.64,7.85-5.87,10.17-9.67h39.93c-1.65,7.11-4.43,13.56-8.31,19.35-3.89,5.79-8.68,10.71-14.39,14.76-5.7,4.05-12.15,7.19-19.35,9.43-7.19,2.23-15.01,3.35-23.44,3.35-9.92,0-19.06-1.7-27.41-5.09-8.35-3.39-15.55-8.1-21.58-14.14-6.04-6.03-10.79-13.19-14.26-21.45-3.47-8.27-5.21-17.28-5.21-27.04s1.69-18.81,5.08-27.16c3.39-8.35,8.1-15.54,14.14-21.58,6.03-6.03,13.19-10.75,21.46-14.14,8.27-3.39,17.36-5.08,27.28-5.08,9.26,0,17.82,1.36,25.67,4.09,7.85,2.73,14.76,6.61,20.71,11.66,5.95,5.05,10.79,11.08,14.51,18.11,3.72,7.03,6.08,14.76,7.07,23.19.33,3.81.53,6.66.62,8.56.08,1.9.13,3.35.13,4.34,0,1.98-.09,4.05-.25,6.2h-98.48ZM578.28,104.6c-1.16-6.61-4.3-12.03-9.42-16.25-5.13-4.22-11.41-6.32-18.85-6.32s-14.14,2.07-19.1,6.2c-4.96,4.14-8.35,9.59-10.17,16.37h57.55Z"/>
+      <path fill="#FFDA47" d="M64.08,116.76l-23.62,23.62-23.98,24.01c-5.85-6.04-10.44-13.15-13.81-21.27-1.02-2.48-1.92-5.02-2.61-7.63l18.7-18.73L0,97.99c.73-2.64,1.62-5.22,2.68-7.73,3.37-7.99,7.99-15.03,13.81-21.11l24.01,24.01,23.58,23.58Z"/>
+      <polygon fill="#FFDA47" points="463.59 39.26 478.88 19.57 463.69 0 431.93 0 443.47 19.57 428.19 39.26 463.59 39.26"/>
+    </symbol>
+
+    <!-- Full wordmark · Asset 2: White + Opkie yellow -->
+    <symbol id="logo-wordmark-white" viewBox="0 0 618.22 230.61">
+      <path fill="#FFFFFF" d="M124.79,90.27c-3.44-8.19-8.19-15.36-14.24-21.54-6.08-6.18-13.11-11.03-21.17-14.6-8.09-3.57-16.61-5.35-25.63-5.35s-17.57,1.78-25.63,5.35c-6.21,2.74-11.76,6.21-16.78,10.47l24.24,24.28c1.72-1.19,3.53-2.21,5.48-3.07,4-1.75,8.22-2.61,12.68-2.61s8.65.86,12.65,2.61c4,1.78,7.47,4.19,10.47,7.23,2.97,3.04,5.32,6.57,7.04,10.64,1.68,4.03,2.54,8.36,2.54,12.92s-.86,9.12-2.54,13.21c-1.72,4.1-4.06,7.66-7.04,10.74-3.01,3.04-6.44,5.45-10.37,7.2-3.93,1.75-8.19,2.64-12.75,2.64s-8.85-.89-12.75-2.64c-1.92-.86-3.73-1.88-5.45-3.04l-24.24,24.24c4.99,4.26,10.5,7.76,16.61,10.47,7.96,3.57,16.55,5.35,25.83,5.35s17.84-1.78,25.8-5.35c7.96-3.53,14.93-8.42,21.01-14.6,6.04-6.14,10.8-13.38,14.24-21.7,3.44-8.29,5.15-17.21,5.15-26.69s-1.72-17.97-5.15-26.16Z"/>
+      <path fill="#FFFFFF" d="M145.21,230.61V51.27h36.96v15.63c3.8-5.62,8.72-10.05,14.76-13.27,6.04-3.22,13.6-4.84,22.7-4.84s17.73,1.7,25.42,5.08c7.69,3.39,14.3,8.15,19.84,14.26,5.54,6.12,9.84,13.31,12.9,21.58,3.06,8.27,4.59,17.36,4.59,27.28s-1.53,18.77-4.59,27.04c-3.06,8.27-7.32,15.38-12.78,21.33-5.46,5.95-12.03,10.63-19.72,14.01-7.69,3.39-16.16,5.09-25.42,5.09s-16.91-1.57-22.94-4.71c-6.04-3.14-10.96-7.44-14.76-12.9v63.75h-36.96ZM182.17,112.29v9.18c.5,3.64,1.57,7.11,3.23,10.42,1.65,3.31,3.85,6.12,6.57,8.43,2.73,2.32,5.87,4.18,9.43,5.58,3.55,1.41,7.48,2.11,11.78,2.11,4.8,0,9.09-.83,12.9-2.48,3.8-1.65,7.03-3.88,9.67-6.7,2.64-2.81,4.71-6.11,6.2-9.92,1.49-3.8,2.23-7.77,2.23-11.91s-.71-8.39-2.11-12.28c-1.41-3.88-3.47-7.27-6.2-10.17-2.73-2.89-6-5.17-9.8-6.82-3.81-1.65-8.1-2.48-12.9-2.48-8.6,0-15.71,2.6-21.33,7.81-5.62,5.21-8.85,11.62-9.68,19.22Z"/>
+      <path fill="#FFFFFF" d="M297.01,51.27h36.96v47.13h9.18l29.52-47.13h44.9l-40.18,64.49,46.14,66.48h-47.62l-32-49.11h-9.92v49.11h-36.96V51.27Z"/>
+      <path fill="#FFFFFF" d="M429.96,51.27h36.96v130.97h-36.96V51.27Z"/>
+      <path fill="#FFFFFF" d="M519.5,124.94c1.32,7.77,4.71,14.1,10.17,18.97,5.46,4.88,12.48,7.32,21.08,7.32,5.29,0,10.17-1.32,14.64-3.97,4.46-2.64,7.85-5.87,10.17-9.67h39.93c-1.65,7.11-4.43,13.56-8.31,19.35-3.89,5.79-8.68,10.71-14.39,14.76-5.7,4.05-12.15,7.19-19.35,9.43-7.19,2.23-15.01,3.35-23.44,3.35-9.92,0-19.06-1.7-27.41-5.09-8.35-3.39-15.55-8.1-21.58-14.14-6.04-6.03-10.79-13.19-14.26-21.45-3.47-8.27-5.21-17.28-5.21-27.04s1.69-18.81,5.08-27.16c3.39-8.35,8.1-15.54,14.14-21.58,6.03-6.03,13.19-10.75,21.46-14.14,8.27-3.39,17.36-5.08,27.28-5.08,9.26,0,17.82,1.36,25.67,4.09,7.85,2.73,14.76,6.61,20.71,11.66,5.95,5.05,10.79,11.08,14.51,18.11,3.72,7.03,6.08,14.76,7.07,23.19.33,3.81.53,6.66.62,8.56.08,1.9.13,3.35.13,4.34,0,1.98-.09,4.05-.25,6.2h-98.48ZM578.28,104.6c-1.16-6.61-4.3-12.03-9.42-16.25-5.13-4.22-11.41-6.32-18.85-6.32s-14.14,2.07-19.1,6.2c-4.96,4.14-8.35,9.59-10.17,16.37h57.55Z"/>
+      <path fill="#FFDA47" d="M64.08,116.76l-23.62,23.62-23.98,24.01c-5.85-6.04-10.44-13.15-13.81-21.27-1.02-2.48-1.92-5.02-2.61-7.63l18.7-18.73L0,97.99c.73-2.64,1.62-5.22,2.68-7.73,3.37-7.99,7.99-15.03,13.81-21.11l24.01,24.01,23.58,23.58Z"/>
+      <polygon fill="#FFDA47" points="463.59 39.26 478.88 19.57 463.69 0 431.93 0 443.47 19.57 428.19 39.26 463.59 39.26"/>
+    </symbol>
+
+    <!-- Full wordmark · Asset 3: All black / single color (uses currentColor) -->
+    <symbol id="logo-wordmark-mono" viewBox="0 0 618.22 230.61">
+      <path fill="currentColor" d="M124.79,90.27c-3.44-8.19-8.19-15.36-14.24-21.54-6.08-6.18-13.11-11.03-21.17-14.6-8.09-3.57-16.61-5.35-25.63-5.35s-17.57,1.78-25.63,5.35c-6.21,2.74-11.76,6.21-16.78,10.47l24.24,24.28c1.72-1.19,3.53-2.21,5.48-3.07,4-1.75,8.22-2.61,12.68-2.61s8.65.86,12.65,2.61c4,1.78,7.47,4.19,10.47,7.23,2.97,3.04,5.32,6.57,7.04,10.64,1.68,4.03,2.54,8.36,2.54,12.92s-.86,9.12-2.54,13.21c-1.72,4.1-4.06,7.66-7.04,10.74-3.01,3.04-6.44,5.45-10.37,7.2-3.93,1.75-8.19,2.64-12.75,2.64s-8.85-.89-12.75-2.64c-1.92-.86-3.73-1.88-5.45-3.04l-24.24,24.24c4.99,4.26,10.5,7.76,16.61,10.47,7.96,3.57,16.55,5.35,25.83,5.35s17.84-1.78,25.8-5.35c7.96-3.53,14.93-8.42,21.01-14.6,6.04-6.14,10.8-13.38,14.24-21.7,3.44-8.29,5.15-17.21,5.15-26.69s-1.72-17.97-5.15-26.16Z"/>
+      <path fill="currentColor" d="M145.21,230.61V51.27h36.96v15.63c3.8-5.62,8.72-10.05,14.76-13.27,6.04-3.22,13.6-4.84,22.7-4.84s17.73,1.7,25.42,5.08c7.69,3.39,14.3,8.15,19.84,14.26,5.54,6.12,9.84,13.31,12.9,21.58,3.06,8.27,4.59,17.36,4.59,27.28s-1.53,18.77-4.59,27.04c-3.06,8.27-7.32,15.38-12.78,21.33-5.46,5.95-12.03,10.63-19.72,14.01-7.69,3.39-16.16,5.09-25.42,5.09s-16.91-1.57-22.94-4.71c-6.04-3.14-10.96-7.44-14.76-12.9v63.75h-36.96ZM182.17,112.29v9.18c.5,3.64,1.57,7.11,3.23,10.42,1.65,3.31,3.85,6.12,6.57,8.43,2.73,2.32,5.87,4.18,9.43,5.58,3.55,1.41,7.48,2.11,11.78,2.11,4.8,0,9.09-.83,12.9-2.48,3.8-1.65,7.03-3.88,9.67-6.7,2.64-2.81,4.71-6.11,6.2-9.92,1.49-3.8,2.23-7.77,2.23-11.91s-.71-8.39-2.11-12.28c-1.41-3.88-3.47-7.27-6.2-10.17-2.73-2.89-6-5.17-9.8-6.82-3.81-1.65-8.1-2.48-12.9-2.48-8.6,0-15.71,2.6-21.33,7.81-5.62,5.21-8.85,11.62-9.68,19.22Z"/>
+      <path fill="currentColor" d="M297.01,51.27h36.96v47.13h9.18l29.52-47.13h44.9l-40.18,64.49,46.14,66.48h-47.62l-32-49.11h-9.92v49.11h-36.96V51.27Z"/>
+      <path fill="currentColor" d="M429.96,51.27h36.96v130.97h-36.96V51.27Z"/>
+      <path fill="currentColor" d="M519.5,124.94c1.32,7.77,4.71,14.1,10.17,18.97,5.46,4.88,12.48,7.32,21.08,7.32,5.29,0,10.17-1.32,14.64-3.97,4.46-2.64,7.85-5.87,10.17-9.67h39.93c-1.65,7.11-4.43,13.56-8.31,19.35-3.89,5.79-8.68,10.71-14.39,14.76-5.7,4.05-12.15,7.19-19.35,9.43-7.19,2.23-15.01,3.35-23.44,3.35-9.92,0-19.06-1.7-27.41-5.09-8.35-3.39-15.55-8.1-21.58-14.14-6.04-6.03-10.79-13.19-14.26-21.45-3.47-8.27-5.21-17.28-5.21-27.04s1.69-18.81,5.08-27.16c3.39-8.35,8.1-15.54,14.14-21.58,6.03-6.03,13.19-10.75,21.46-14.14,8.27-3.39,17.36-5.08,27.28-5.08,9.26,0,17.82,1.36,25.67,4.09,7.85,2.73,14.76,6.61,20.71,11.66,5.95,5.05,10.79,11.08,14.51,18.11,3.72,7.03,6.08,14.76,7.07,23.19.33,3.81.53,6.66.62,8.56.08,1.9.13,3.35.13,4.34,0,1.98-.09,4.05-.25,6.2h-98.48ZM578.28,104.6c-1.16-6.61-4.3-12.03-9.42-16.25-5.13-4.22-11.41-6.32-18.85-6.32s-14.14,2.07-19.1,6.2c-4.96,4.14-8.35,9.59-10.17,16.37h57.55Z"/>
+      <path fill="currentColor" d="M64.08,116.76l-23.62,23.62-23.98,24.01c-5.85-6.04-10.44-13.15-13.81-21.27-1.02-2.48-1.92-5.02-2.61-7.63l18.7-18.73L0,97.99c.73-2.64,1.62-5.22,2.68-7.73,3.37-7.99,7.99-15.03,13.81-21.11l24.01,24.01,23.58,23.58Z"/>
+      <polygon fill="currentColor" points="463.59 39.26 478.88 19.57 463.69 0 431.93 0 443.47 19.57 428.19 39.26 463.59 39.26"/>
+    </symbol>
+
+    <!-- Mark / favicon · Asset 8: Navy + yellow -->
+    <symbol id="logo-mark-blue" viewBox="0 0 456.79 478.03">
+      <path fill="#20466F" d="M438.67,145.84c-12.08-28.8-28.8-53.99-50.05-75.71-21.36-21.71-46.1-38.78-74.43-51.32C285.75,6.27,255.8,0,224.1,0s-61.77,6.27-90.1,18.81c-21.83,9.64-41.34,21.83-58.99,36.81l85.23,85.34c6.04-4.18,12.42-7.78,19.27-10.8,14.05-6.15,28.91-9.17,44.59-9.17s30.42,3.02,44.47,9.17c14.05,6.27,26.24,14.75,36.81,25.43,10.45,10.68,18.69,23.11,24.73,37.39,5.92,14.17,8.94,29.38,8.94,45.4s-3.02,32.05-8.94,46.44c-6.04,14.4-14.28,26.94-24.73,37.74-10.57,10.68-22.64,19.16-36.46,25.31-13.82,6.15-28.8,9.29-44.82,9.29s-31.12-3.14-44.82-9.29c-6.73-3.02-13.12-6.62-19.16-10.68l-85.23,85.23c17.53,14.98,36.92,27.29,58.4,36.81,27.98,12.54,58.17,18.81,90.8,18.81s62.7-6.27,90.68-18.81c27.98-12.42,52.48-29.61,73.85-51.32,21.25-21.6,37.97-47.03,50.05-76.29,12.08-29.14,18.11-60.49,18.11-93.82s-6.04-63.17-18.11-91.96Z"/>
+      <path fill="#FFDA47" d="M225.26,238.96l-83.02,83.02-84.3,84.41c-20.55-21.25-36.69-46.21-48.53-74.78-3.6-8.71-6.74-17.65-9.17-26.82l65.72-65.84L0,173.01c2.55-9.29,5.69-18.35,9.41-27.17,11.84-28.1,28.1-52.83,48.53-74.2l84.41,84.41,82.9,82.9Z"/>
+    </symbol>
+
+    <!-- Mark / favicon · Asset 7: White + yellow -->
+    <symbol id="logo-mark-white" viewBox="0 0 456.79 478.03">
+      <path fill="#FFFFFF" d="M438.67,145.84c-12.08-28.8-28.8-53.99-50.05-75.71-21.36-21.71-46.1-38.78-74.43-51.32C285.75,6.27,255.8,0,224.1,0s-61.77,6.27-90.1,18.81c-21.83,9.64-41.34,21.83-58.99,36.81l85.23,85.34c6.04-4.18,12.42-7.78,19.27-10.8,14.05-6.15,28.91-9.17,44.59-9.17s30.42,3.02,44.47,9.17c14.05,6.27,26.24,14.75,36.81,25.43,10.45,10.68,18.69,23.11,24.73,37.39,5.92,14.17,8.94,29.38,8.94,45.4s-3.02,32.05-8.94,46.44c-6.04,14.4-14.28,26.94-24.73,37.74-10.57,10.68-22.64,19.16-36.46,25.31-13.82,6.15-28.8,9.29-44.82,9.29s-31.12-3.14-44.82-9.29c-6.73-3.02-13.12-6.62-19.16-10.68l-85.23,85.23c17.53,14.98,36.92,27.29,58.4,36.81,27.98,12.54,58.17,18.81,90.8,18.81s62.7-6.27,90.68-18.81c27.98-12.42,52.48-29.61,73.85-51.32,21.25-21.6,37.97-47.03,50.05-76.29,12.08-29.14,18.11-60.49,18.11-93.82s-6.04-63.17-18.11-91.96Z"/>
+      <path fill="#FFDA47" d="M225.26,238.96l-83.02,83.02-84.3,84.41c-20.55-21.25-36.69-46.21-48.53-74.78-3.6-8.71-6.74-17.65-9.17-26.82l65.72-65.84L0,173.01c2.55-9.29,5.69-18.35,9.41-27.17,11.84-28.1,28.1-52.83,48.53-74.2l84.41,84.41,82.9,82.9Z"/>
+    </symbol>
+
+    <!-- Mark / favicon · Asset 5/6: monochrome (currentColor) -->
+    <symbol id="logo-mark-mono" viewBox="0 0 456.79 478.03">
+      <path fill="currentColor" d="M438.67,145.84c-12.08-28.8-28.8-53.99-50.05-75.71-21.36-21.71-46.1-38.78-74.43-51.32C285.75,6.27,255.8,0,224.1,0s-61.77,6.27-90.1,18.81c-21.83,9.64-41.34,21.83-58.99,36.81l85.23,85.34c6.04-4.18,12.42-7.78,19.27-10.8,14.05-6.15,28.91-9.17,44.59-9.17s30.42,3.02,44.47,9.17c14.05,6.27,26.24,14.75,36.81,25.43,10.45,10.68,18.69,23.11,24.73,37.39,5.92,14.17,8.94,29.38,8.94,45.4s-3.02,32.05-8.94,46.44c-6.04,14.4-14.28,26.94-24.73,37.74-10.57,10.68-22.64,19.16-36.46,25.31-13.82,6.15-28.8,9.29-44.82,9.29s-31.12-3.14-44.82-9.29c-6.73-3.02-13.12-6.62-19.16-10.68l-85.23,85.23c17.53,14.98,36.92,27.29,58.4,36.81,27.98,12.54,58.17,18.81,90.8,18.81s62.7-6.27,90.68-18.81c27.98-12.42,52.48-29.61,73.85-51.32,21.25-21.6,37.97-47.03,50.05-76.29,12.08-29.14,18.11-60.49,18.11-93.82s-6.04-63.17-18.11-91.96Z"/>
+      <path fill="currentColor" d="M225.26,238.96l-83.02,83.02-84.3,84.41c-20.55-21.25-36.69-46.21-48.53-74.78-3.6-8.71-6.74-17.65-9.17-26.82l65.72-65.84L0,173.01c2.55-9.29,5.69-18.35,9.41-27.17,11.84-28.1,28.1-52.83,48.53-74.2l84.41,84.41,82.9,82.9Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ╭──────────────────────── TOP BAR ────────────────────────╮ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <svg class="brand-logo"><use href="#logo-wordmark-white"/></svg>
+      <span class="brand-divider"></span>
+      <span>Brand Style Guide</span>
+    </div>
+    <nav>
+      <a href="#logo">Logo</a>
+      <a href="#color">Color</a>
+      <a href="#typography">Typography</a>
+      <a href="#type-usage">Type Usage</a>
+      <a href="#layout">Layout</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#ai-notes">AI Rules</a>
+    </nav>
+    <div class="topbar-meta">v1.0 · 04/17/2026</div>
+  </div>
+</header>
+
+<!-- ╭──────────────────────── HERO ────────────────────────╮ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-kicker">Single Source of Truth · Foundation Docs</div>
+    <h1 class="hero-title">Brand &amp; Style<em>Guide</em></h1>
+    <p class="page-lede">The complete visual system behind Opkie. Logo usage, color, typography, spacing, and interactive components — the rails everything we build runs on.</p>
+    <div class="hero-meta">
+      <div>Published<strong>April 17, 2026</strong></div>
+      <div>Version<strong>1.0</strong></div>
+      <div>Maintained by<strong>Opkie Brand Team</strong></div>
+      <div>Web<strong>www.opkie.com</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── META BLOCK ────────────────────────╮ -->
+<div class="meta-block">
+  <div class="meta-card">
+    <div class="meta-card-label">Document Metadata</div>
+    <h2>What this document governs — and what it doesn't</h2>
+    <dl class="meta-rows">
+      <div class="meta-row">
+        <dt>Document Type</dt>
+        <dd>Internal Source of Truth</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Series</dt>
+        <dd>Foundation Docs — see also: System Reference, Framework, Value Stack, Messaging</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Governs</dt>
+        <dd>Visual identity. Logo usage and variants. Color palette and hex values. Typography system (typefaces, weights, sizes, line heights, hierarchy). Layout and grid specifications. Button components and states. Spacing rules. Do / do-not usage constraints for all visual elements.</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Does NOT Govern</dt>
+        <dd>Messaging content, tone of voice, strategic positioning, offer structure, proof points, call structure, or any written language rules. Does not govern photography or video direction (not yet defined).</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Prohibited From Governing</dt>
+        <dd>Voice and tone rules (→ Messaging doc). System or service naming conventions (→ Messaging doc). Philosophical positioning (→ Framework doc).</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Conflict Rule</dt>
+        <dd>Lowest in hierarchy. Defers to all other docs. If a visual execution conflicts with a messaging or positioning rule, the messaging/positioning rule wins.</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Definitions</dt>
+        <dd>Visual terms (color names, type role names) are self-contained in this document. All strategic and messaging terms defined in System Reference.</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Dependencies</dt>
+        <dd>Depends on Framework (brand tone informs visual tone), Messaging (voice expression informs visual hierarchy and emphasis patterns).</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Change Authority</dt>
+        <dd>Owner: Brand / Design lead. Update trigger: any change to logo, color palette, typeface selection, or grid system. Propagation: visual changes require review of any client-facing collateral templates; no other foundation docs require update.</dd>
+      </div>
+      <div class="meta-row">
+        <dt>Debug Index</dt>
+        <dd>
+          <ul class="debug-index">
+            <li><a href="#logo">§01</a> — Logo issue</li>
+            <li><a href="#color">§02</a> — Color or contrast issue</li>
+            <li><a href="#typography">§03</a> — Typeface or weight issue</li>
+            <li><a href="#type-usage">§04</a> — Type size or line height issue</li>
+            <li><a href="#layout">§05</a> — Spacing or grid issue</li>
+            <li><a href="#buttons">§06</a> — Button state or component issue</li>
+            <li><a href="#ai-notes">§07</a> — AI usage question</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<!-- ╭──────────────────────── LOGO ────────────────────────╮ -->
+<section id="logo">
+  <div class="section-tag">01 · Logo Usage</div>
+  <h1 class="page-title">Logo <em>Usage</em></h1>
+  <p class="page-lede">The Opkie logo appears in four primary treatments across light and dark contexts. Use alternates for small spaces, favicons, and app icons where the full wordmark loses legibility.</p>
+
+  <div class="logo-grid">
+    <div class="logo-group">
+      <h3>Primary Logo</h3>
+      <div class="logo-tile-grid">
+        <div class="logo-tile bg-offwhite">
+          <span class="logo-tile-label">On Off-White · Default</span>
+          <svg viewBox="0 0 618.22 230.61"><use href="#logo-wordmark-blue"/></svg>
+        </div>
+        <div class="logo-tile bg-white">
+          <span class="logo-tile-label">On White · Mono</span>
+          <svg style="color: var(--black);" viewBox="0 0 618.22 230.61"><use href="#logo-wordmark-mono"/></svg>
+        </div>
+        <div class="logo-tile bg-navy">
+          <span class="logo-tile-label">On Navy · Reversed</span>
+          <svg viewBox="0 0 618.22 230.61"><use href="#logo-wordmark-white"/></svg>
+        </div>
+        <div class="logo-tile bg-deep">
+          <span class="logo-tile-label">On Deep · Mono</span>
+          <svg style="color: var(--white);" viewBox="0 0 618.22 230.61"><use href="#logo-wordmark-mono"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-group">
+      <h3>Icon Mark &amp; Favicon</h3>
+      <div class="logo-tile-grid">
+        <div class="logo-tile mark bg-offwhite">
+          <span class="logo-tile-label">Primary</span>
+          <svg viewBox="0 0 456.79 478.03"><use href="#logo-mark-blue"/></svg>
+        </div>
+        <div class="logo-tile mark bg-navy">
+          <span class="logo-tile-label">Reversed</span>
+          <svg viewBox="0 0 456.79 478.03"><use href="#logo-mark-white"/></svg>
+        </div>
+        <div class="logo-tile mark bg-white">
+          <span class="logo-tile-label">Mono · Black</span>
+          <svg style="color: var(--black);" viewBox="0 0 456.79 478.03"><use href="#logo-mark-mono"/></svg>
+        </div>
+        <div class="logo-tile mark bg-navy">
+          <span class="logo-tile-label">Mono · White</span>
+          <svg style="color: var(--white);" viewBox="0 0 456.79 478.03"><use href="#logo-mark-mono"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Variant Selection</h3>
+  <table class="rules-table">
+    <tr><th>Variant</th><th>When to use</th><th>Do not use when</th></tr>
+    <tr>
+      <td>Primary · Navy + Yellow</td>
+      <td>Default. Use on white and off-white backgrounds.</td>
+      <td>Background is dark navy — use Reversed instead.</td>
+    </tr>
+    <tr>
+      <td>Reversed · White + Yellow</td>
+      <td>On deep navy or dark backgrounds.</td>
+      <td>On light backgrounds — contrast becomes insufficient.</td>
+    </tr>
+    <tr>
+      <td>Mono · Single color</td>
+      <td>Single-color print, embossing, or when color reproduction is unavailable.</td>
+      <td>Digital contexts where color is available.</td>
+    </tr>
+    <tr>
+      <td>Icon Mark / Favicon</td>
+      <td>App icons, browser tabs, social profile images, small-format contexts.</td>
+      <td>Any context where the full wordmark fits. Icon mark never replaces the wordmark in primary brand contexts.</td>
+    </tr>
+  </table>
+
+  <div class="do-dont">
+    <div class="rule-col do">
+      <div class="rule-col-header">
+        <span class="check">✓</span>
+        <h4>Do</h4>
+      </div>
+      <ul>
+        <li>Maintain clear space equal to the height of the "o" on all sides</li>
+        <li>Use approved color combinations only</li>
+        <li>Scale proportionally</li>
+        <li>Use vector source files</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <div class="rule-col-header">
+        <span class="check">✕</span>
+        <h4>Do Not</h4>
+      </div>
+      <ul>
+        <li>Recolor, rotate, or distort the logo</li>
+        <li>Place on busy backgrounds without a clear field</li>
+        <li>Recreate or approximate the logo in type</li>
+        <li>Use the icon mark as a substitute for the wordmark in primary contexts</li>
+        <li>Animate the logo without approved assets</li>
+        <li>Scale the wordmark below <span class="pending">120px wide in digital</span> or <span class="pending">1 inch wide in print</span></li>
+        <li>Scale the icon mark below <span class="pending">32px in digital</span> or <span class="pending">0.25 inch in print</span></li>
+      </ul>
+      <div class="pending-note">⚠ Pending confirmation — the minimum size values above are industry defaults. Verify against production constraints with the brand lead before publishing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── COLOR ────────────────────────╮ -->
+<section id="color">
+  <div class="section-tag">02 · Color Palette</div>
+  <h1 class="page-title">Color <em>Palette</em></h1>
+  <p class="page-lede">Click any color card to copy its hex value. Deep Navy and Opkie Yellow / Gold are our primary brand colors — the rest support them.</p>
+
+  <div class="color-grid">
+    <div class="color-card" data-hex="#0F2042" style="background: #E8EAF1;">
+      <div class="color-swatch" style="background: #0F2042;"></div>
+      <div class="color-name">Deep Navy</div>
+      <div class="color-hex">#0F2042</div>
+      <div class="color-role">Primary background · dominant surface</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#20466F" style="background: #E8EAF1;">
+      <div class="color-swatch" style="background: #20466F;"></div>
+      <div class="color-name">Opkie Blue</div>
+      <div class="color-hex">#20466F</div>
+      <div class="color-role">Secondary surfaces · supporting elements</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#FFD147" style="background: #FFF7DC;">
+      <div class="color-swatch" style="background: #FFD147; border-color: rgba(0,0,0,0.15);"></div>
+      <div class="color-name">Opkie Yellow</div>
+      <div class="color-hex">#FFD147</div>
+      <div class="color-role">Primary accent · CTAs · logo mark</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#E8C96E" style="background: #FBF4DE;">
+      <div class="color-swatch" style="background: #E8C96E;"></div>
+      <div class="color-name">Gold</div>
+      <div class="color-hex">#E8C96E</div>
+      <div class="color-role">Warm accent · headline emphasis</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+
+    <div class="color-card" data-hex="#FFFFFF" style="background: #FFFFFF;">
+      <div class="color-swatch" style="background: #FFFFFF; border: 1px solid rgba(0,0,0,0.15);"></div>
+      <div class="color-name">White</div>
+      <div class="color-hex">#FFFFFF</div>
+      <div class="color-role">Card surfaces · reversed text</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#F1F2F2" style="background: #F1F2F2;">
+      <div class="color-swatch" style="background: #F1F2F2; border: 1px solid rgba(0,0,0,0.15);"></div>
+      <div class="color-name">Off-White</div>
+      <div class="color-hex">#F1F2F2</div>
+      <div class="color-role">Page backgrounds · light surfaces</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#929C92" style="background: #E4E7E4;">
+      <div class="color-swatch" style="background: #929C92;"></div>
+      <div class="color-name">Sage</div>
+      <div class="color-hex">#929C92</div>
+      <div class="color-role">Muted labels · supporting text</div>
+      <span class="copy-toast">Copied</span>
+    </div>
+    <div class="color-card" data-hex="#000000" style="background: #4A4A4A;">
+      <div class="color-swatch" style="background: #000000;"></div>
+      <div class="color-name" style="color: #fff;">Black</div>
+      <div class="color-hex" style="color: rgba(255,255,255,0.75);">#000000</div>
+      <div class="color-role" style="color: rgba(255,255,255,0.85);">High-contrast text on light fields</div>
+      <span class="copy-toast" style="background: #000; color: var(--gold);">Copied</span>
+    </div>
+  </div>
+
+  <h3>Color Usage Rules</h3>
+  <table class="rules-table">
+    <tr><th>Rule</th><th>Specification</th></tr>
+    <tr><td>Primary CTA button</td><td>Opkie Yellow (<span class="mono">#FFD147</span>) background, Deep Navy text</td></tr>
+    <tr><td>Primary surface</td><td>Deep Navy (<span class="mono">#0F2042</span>) — dominant on dark-mode layouts</td></tr>
+    <tr><td>Headline on dark</td><td>White or Gold (<span class="mono">#E8C96E</span>) — never Opkie Yellow on navy (insufficient contrast)</td></tr>
+    <tr><td>Body text on light</td><td>Deep Navy or Black only</td></tr>
+    <tr><td>Accent use</td><td>Yellow and Gold are accents — never primary backgrounds for large surfaces</td></tr>
+    <tr><td>Sage</td><td>Supporting / muted use only — never primary text or headlines</td></tr>
+    <tr><td>When to use Gold</td><td>Headline emphasis (Unna Italic), decorative accents, border highlights, secondary CTA hover states</td></tr>
+    <tr><td>When to use Yellow</td><td>Primary CTA button background, logo mark accent, primary interactive element fill</td></tr>
+  </table>
+
+  <div class="do-dont">
+    <div class="rule-col do">
+      <div class="rule-col-header">
+        <span class="check">✓</span>
+        <h4>Do</h4>
+      </div>
+      <ul>
+        <li>Use Deep Navy as the dominant dark surface</li>
+        <li>Pair Yellow / Gold with Navy for high contrast</li>
+        <li>Use Off-White for page backgrounds on light layouts</li>
+        <li>Use Sage only for labels and supporting text</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <div class="rule-col-header">
+        <span class="check">✕</span>
+        <h4>Do Not</h4>
+      </div>
+      <ul>
+        <li>Use Yellow on White — insufficient contrast</li>
+        <li>Use Sage as primary text color</li>
+        <li>Introduce colors outside this palette</li>
+        <li>Use Gold and Yellow together on the same element</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── TYPOGRAPHY ────────────────────────╮ -->
+<section id="typography">
+  <div class="section-tag">03 · Typography</div>
+  <h1 class="page-title">Typo<em>graphy</em></h1>
+  <p class="page-lede">Unna — a classical serif — anchors our headlines. Poppins carries the body and utility layers. The contrast between them is the voice of the brand.</p>
+
+  <div class="type-row">
+    <div class="type-label">
+      <div class="tag">Headline Typeface</div>
+      <div class="name">Unna</div>
+    </div>
+    <div class="type-showcase serif">Aa</div>
+    <div class="type-specimen serif">
+      <div>ABCDEFGHIKLM</div>
+      <div>NOPQRSTUVWXYZ</div>
+      <div>abcdefghiklm</div>
+      <div>nopqrstuvwxyz</div>
+      <div>1234567890 (,.;'$%&amp;*)</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-label italic">
+      <div class="tag">Headline Emphasis Typeface</div>
+      <div class="name" style="font-style: italic;">Unna Italic</div>
+    </div>
+    <div class="type-showcase serif-italic">Aa</div>
+    <div class="type-specimen serif-italic">
+      <div>ABCDEFGHIKLM</div>
+      <div>NOPQRSTUVWXYZ</div>
+      <div>abcdefghiklm</div>
+      <div>nopqrstuvwxyz</div>
+      <div>1234567890 (,.;'$%&amp;*)</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-label sans">
+      <div class="tag">Subheadline</div>
+      <div class="name">Poppins Bold</div>
+    </div>
+    <div class="type-showcase sans-bold">Aa</div>
+    <div class="type-specimen sans-bold">
+      <div>ABCDEFGHIKLM</div>
+      <div>NOPQRSTUVWXYZ</div>
+      <div>abcdefghiklm</div>
+      <div>nopqrstuvwxyz</div>
+      <div>1234567890 (,.;'$%&amp;*)</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-label sans-regular">
+      <div class="tag">Body</div>
+      <div class="name">Poppins</div>
+    </div>
+    <div class="type-showcase sans">Aa</div>
+    <div class="type-specimen sans">
+      <div>ABCDEFGHIKLM</div>
+      <div>NOPQRSTUVWXYZ</div>
+      <div>abcdefghiklm</div>
+      <div>nopqrstuvwxyz</div>
+      <div>1234567890 (,.;'$%&amp;*)</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-label caps">
+      <div class="tag">Pre-Headline Callout</div>
+      <div class="name">Poppins Caps</div>
+    </div>
+    <div class="type-showcase caps">AA</div>
+    <div class="type-specimen caps">
+      <div>ABCDEFGHIKLM</div>
+      <div>NOPQRSTUVWXYZ</div>
+      <div>1234567890 (,.;'$%&amp;*)</div>
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="rule-col do">
+      <div class="rule-col-header">
+        <span class="check">✓</span>
+        <h4>Do</h4>
+      </div>
+      <ul>
+        <li>Use Unna Italic in Gold for headline emphasis only</li>
+        <li>Use the pre-headline callout to introduce sections before the H1</li>
+        <li>Maintain the 8px baseline grid across all type elements</li>
+        <li>Keep type hierarchy cascading — each level visually subordinate to the one above</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <div class="rule-col-header">
+        <span class="check">✕</span>
+        <h4>Do Not</h4>
+      </div>
+      <ul>
+        <li>Use Unna for body copy</li>
+        <li>Use Poppins for H1 or H2 headlines</li>
+        <li>Mix emphasis styles — use only one emphasis treatment per headline</li>
+        <li>Apply italic emphasis without Gold color, or Gold color without Unna Italic — both must appear together</li>
+        <li>Set body text below 12px</li>
+        <li>Use more than two typefaces in a single layout</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── TYPE USAGE ────────────────────────╮ -->
+<section id="type-usage">
+  <div class="section-tag">04 · Type Usage</div>
+  <h1 class="page-title">Type Usage <em>Guidelines</em></h1>
+  <p class="page-lede">Size, line-height, and application for every text element across breakpoints. Font size should always be balanced and cascading.</p>
+
+  <div class="usage-tables">
+    <div class="usage-table-wrapper">
+      <div class="usage-table-header">Desktop <span>≥ 1280px</span></div>
+      <table class="usage">
+        <thead>
+          <tr><th>Element</th><th>Typeface</th><th>Size</th><th>Line Height</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>H1</strong>Page Title</td>
+            <td>Unna <span style="opacity:0.7;">(Italic for emphasis)</span></td>
+            <td><span class="nums">36px</span></td>
+            <td><span class="nums">44px</span></td>
+            <td>Page Hero &amp; Titles</td>
+          </tr>
+          <tr>
+            <td><strong>H2</strong>Sub-Headline 1</td>
+            <td>Unna <span style="opacity:0.7;">(Italic for emphasis)</span></td>
+            <td><span class="nums">32px</span></td>
+            <td><span class="nums">36px</span></td>
+            <td>Section Titles</td>
+          </tr>
+          <tr>
+            <td><strong>H3–6</strong>Other Sub Headlines</td>
+            <td>Poppins Bold</td>
+            <td><span class="nums">28/24/20/16px</span></td>
+            <td><span class="nums">30px</span></td>
+            <td>Sub Section Titles</td>
+          </tr>
+          <tr>
+            <td><strong>Body</strong></td>
+            <td>Poppins</td>
+            <td><span class="nums">18px</span></td>
+            <td><span class="nums">26px</span></td>
+            <td>Paragraph Text</td>
+          </tr>
+          <tr>
+            <td><strong>Pre-Headline Callout</strong></td>
+            <td>Poppins Caps</td>
+            <td><span class="nums">14px</span></td>
+            <td><span class="nums">18px</span></td>
+            <td>Eyebrow Labels</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="usage-table-wrapper">
+      <div class="usage-table-header">Mobile <span>&lt; 768px</span></div>
+      <table class="usage">
+        <thead>
+          <tr><th>Element</th><th>Typeface</th><th>Size</th><th>Line Height</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>H1</strong>Page Title</td>
+            <td>Unna <span style="opacity:0.7;">(Italic for emphasis)</span></td>
+            <td><span class="nums">32px</span></td>
+            <td><span class="nums">40px</span></td>
+            <td>Page Hero &amp; Titles</td>
+          </tr>
+          <tr>
+            <td><strong>H2</strong>Sub-Headline 1</td>
+            <td>Unna <span style="opacity:0.7;">(Italic for emphasis)</span></td>
+            <td><span class="nums">28px</span></td>
+            <td><span class="nums">32px</span></td>
+            <td>Section Titles</td>
+          </tr>
+          <tr>
+            <td><strong>H3–6</strong>Other Sub Headlines</td>
+            <td>Poppins Bold</td>
+            <td><span class="nums">24/20/16/12px</span></td>
+            <td><span class="nums">24px</span></td>
+            <td>Sub Section Titles</td>
+          </tr>
+          <tr>
+            <td><strong>Body</strong></td>
+            <td>Poppins</td>
+            <td><span class="nums">14px</span></td>
+            <td><span class="nums">18px</span></td>
+            <td>Paragraph Text</td>
+          </tr>
+          <tr>
+            <td><strong>Pre-Headline Callout</strong></td>
+            <td>Poppins Caps</td>
+            <td><span class="nums">10px</span></td>
+            <td><span class="nums">16px</span></td>
+            <td>Eyebrow Labels</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note"><strong>Minimum sizes:</strong> body text never below 12px. Pre-headline callouts never below 10px. Font sizes must always be balanced and cascading — no level should visually compete with the level above it.</div>
+
+  <h3>Type Page Example</h3>
+  <div class="type-example">
+    <div class="type-example-pre">THIS IS A PRE HEADLINE CALLOUT</div>
+    <h4>This is a Headline 1</h4>
+    <h5>This is a Headline Emphasis</h5>
+    <h6>This is a Headline 2 / 3 / 4 / 5 / 6</h6>
+    <p>This is a body paragraph.</p>
+
+    <div class="type-example-note">
+      <strong>NOTE</strong>
+      <span>Font size should always be balanced and cascading. Body text should never be smaller than 12px. Pre-Headline Callouts should never be smaller than 10px.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── LAYOUT ────────────────────────╮ -->
+<section id="layout">
+  <div class="section-tag">05 · Layout &amp; Spacing</div>
+  <h1 class="page-title">Layout &amp; <em>Spacing</em></h1>
+
+  <div class="layout-top">
+    <div class="grid-visual">
+      <div class="grid-visual-header">
+        <span class="label">Desktop · 1280px+</span>
+        <span class="meta">12 columns · 32px gutters · auto-centered</span>
+      </div>
+      <div class="grid-columns">
+        <div class="grid-col">1</div>
+        <div class="grid-col">2</div>
+        <div class="grid-col">3</div>
+        <div class="grid-col">4</div>
+        <div class="grid-col">5</div>
+        <div class="grid-col">6</div>
+        <div class="grid-col">7</div>
+        <div class="grid-col">8</div>
+        <div class="grid-col">9</div>
+        <div class="grid-col">10</div>
+        <div class="grid-col">11</div>
+        <div class="grid-col">12</div>
+      </div>
+    </div>
+    <p class="page-lede">A 12-column grid is the standard for premium B2B digital design because it divides cleanly into halves, thirds, quarters, and sixths — allowing layouts to adapt perfectly across any screen size.</p>
+  </div>
+
+  <div class="breakpoint-grid">
+    <div class="breakpoint-card">
+      <h4>Desktop</h4>
+      <div class="range">1280px &amp; up</div>
+      <dl>
+        <dt>Columns</dt><dd>12</dd>
+        <dt>Gutters</dt><dd>32px</dd>
+        <dt>Margins</dt><dd>Auto</dd>
+      </dl>
+    </div>
+    <div class="breakpoint-card">
+      <h4>Tablet</h4>
+      <div class="range">768 – 1279px</div>
+      <dl>
+        <dt>Columns</dt><dd>8</dd>
+        <dt>Gutters</dt><dd>24px</dd>
+        <dt>Margins</dt><dd>32px</dd>
+      </dl>
+    </div>
+    <div class="breakpoint-card">
+      <h4>Mobile</h4>
+      <div class="range">Below 768px</div>
+      <dl>
+        <dt>Columns</dt><dd>4</dd>
+        <dt>Gutters</dt><dd>16px</dd>
+        <dt>Margins</dt><dd>16px</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Spacing Rules</h3>
+  <table class="rules-table">
+    <tr><th>Rule</th><th>Specification</th></tr>
+    <tr><td>Base unit</td><td>8px — all spacing values are multiples of 8</td></tr>
+    <tr><td>Baseline grid</td><td>8px — all type elements snap to this grid</td></tr>
+    <tr><td>Gutters</td><td>Breathing space only — never place text or images inside gutter space</td></tr>
+    <tr><td>Section vertical spacing</td><td>Minimum 64px between major sections on desktop</td></tr>
+  </table>
+
+  <blockquote class="gutter-quote">
+    "Gutters are for breathing, not for building. Never place text or images inside the gutter space."
+  </blockquote>
+
+  <div class="do-dont">
+    <div class="rule-col do">
+      <div class="rule-col-header">
+        <span class="check">✓</span>
+        <h4>Do</h4>
+      </div>
+      <ul>
+        <li>Use the 12-column grid for all digital layouts</li>
+        <li>Snap all elements to the 8px baseline</li>
+        <li>Allow generous negative space — it is a design element</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <div class="rule-col-header">
+        <span class="check">✕</span>
+        <h4>Do Not</h4>
+      </div>
+      <ul>
+        <li>Place content inside gutter space</li>
+        <li>Use arbitrary spacing values outside the 8px grid</li>
+        <li>Crowd elements — density signals low quality</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── BUTTONS ────────────────────────╮ -->
+<section id="buttons">
+  <div class="section-tag">06 · Button Components</div>
+  <h1 class="page-title">Button <em>Guidelines</em></h1>
+  <p class="page-lede">Digital interfaces must feel accessible but strictly structured. Hover any button below to preview its interaction state.</p>
+
+  <div class="button-config">
+    <div class="button-config-label">Base Spec</div>
+    <div class="button-config-values">
+      <div>Font<strong>Poppins Semibold</strong></div>
+      <div>Font Size<strong>16px</strong></div>
+      <div>Padding<strong>16 / 32px</strong></div>
+      <div>Corner Radius<strong>10px</strong></div>
+      <div>Transition<strong>0.2s ease</strong></div>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <div class="button-row-label">On light surfaces</div>
+    <div class="button-row-buttons">
+      <button class="opkie-btn primary">Book Your<br>Growth Audit</button>
+      <button class="opkie-btn secondary">LEARN MORE</button>
+      <button class="opkie-btn tertiary">Claim Your Spot</button>
+    </div>
+  </div>
+
+  <div class="button-row on-dark-surface on-dark">
+    <div class="button-row-label">On dark surfaces</div>
+    <div class="button-row-buttons">
+      <button class="opkie-btn primary">Book Your<br>Growth Audit</button>
+      <button class="opkie-btn secondary">LEARN MORE</button>
+      <button class="opkie-btn tertiary">Claim Your Spot</button>
+    </div>
+  </div>
+
+  <h3>Button States</h3>
+  <div class="button-state-tables">
+    <div class="state-table">
+      <div class="state-table-title">Primary · Solid</div>
+      <table>
+        <thead><tr><th>State</th><th>Background</th><th>Text Color</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" class="state-subgroup">On light surfaces</td></tr>
+          <tr><td>Default</td><td>Deep Navy</td><td>Off-White</td></tr>
+          <tr><td>Hover</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Active</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td colspan="3" class="state-subgroup">On dark surfaces</td></tr>
+          <tr><td>Default</td><td>Off-White</td><td>Deep Navy</td></tr>
+          <tr><td>Hover</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Active</td><td>Gold</td><td>Deep Navy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="state-table">
+      <div class="state-table-title">Secondary · Ghost</div>
+      <table>
+        <thead><tr><th>State</th><th>Background</th><th>Text / Border</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" class="state-subgroup">On light surfaces</td></tr>
+          <tr><td>Default</td><td>Transparent</td><td>Deep Navy</td></tr>
+          <tr><td>Hover</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Active</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td colspan="3" class="state-subgroup">On dark surfaces</td></tr>
+          <tr><td>Default</td><td>Transparent</td><td>White</td></tr>
+          <tr><td>Hover</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Active</td><td>Gold</td><td>Deep Navy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="state-table">
+      <div class="state-table-title">Tertiary · Gold CTA</div>
+      <table>
+        <thead><tr><th>State</th><th>Background</th><th>Text Color</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" class="state-subgroup">On light surfaces</td></tr>
+          <tr><td>Default</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Hover</td><td>Deep Navy</td><td>Gold</td></tr>
+          <tr><td>Active</td><td>Deep Navy</td><td>Gold</td></tr>
+          <tr><td colspan="3" class="state-subgroup">On dark surfaces</td></tr>
+          <tr><td>Default</td><td>Gold</td><td>Deep Navy</td></tr>
+          <tr><td>Hover</td><td>Off-White</td><td>Deep Navy</td></tr>
+          <tr><td>Active</td><td>Off-White</td><td>Deep Navy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="rule-col do">
+      <div class="rule-col-header">
+        <span class="check">✓</span>
+        <h4>Do</h4>
+      </div>
+      <ul>
+        <li>Use Primary · Solid for default actions</li>
+        <li>Use Tertiary · Gold CTA for the single highest-priority action per page or section</li>
+        <li>Use Secondary · Ghost for secondary actions alongside a Primary · Solid or Tertiary · Gold CTA</li>
+        <li>Invert button colors on dark surfaces</li>
+        <li>Ensure every button state contrasts against its background — no same-tone-on-same-tone combinations</li>
+        <li>Keep the Secondary · Ghost button background transparent at all times — text and border invert to white on dark surfaces</li>
+        <li>Apply 0.2s ease to all state transitions</li>
+      </ul>
+    </div>
+    <div class="rule-col dont">
+      <div class="rule-col-header">
+        <span class="check">✕</span>
+        <h4>Do Not</h4>
+      </div>
+      <ul>
+        <li>Use more than one Tertiary · Gold CTA button per section</li>
+        <li>Use Tertiary · Gold CTA and Primary · Solid at equal visual weight in the same area</li>
+        <li>Fill the Secondary · Ghost button background with a solid color — it is always transparent</li>
+        <li>Place a navy-fill button on a navy surface — buttons must always contrast against their background</li>
+        <li>Remove the corner radius</li>
+        <li>Change font weight below Semibold (600)</li>
+        <li>Use button colors outside the defined state table</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ╭──────────────────────── AI NOTES ────────────────────────╮ -->
+<section id="ai-notes">
+  <div class="section-tag">07 · Rules for AI-Assisted Work</div>
+  <h1 class="page-title">Rules for <em>AI-Assisted Work</em></h1>
+  <p class="page-lede">Rules to keep in mind when any AI assistant is producing visual work on behalf of the Opkie brand.</p>
+
+  <table class="rules-table">
+    <tr><th>Topic</th><th>Rule</th></tr>
+    <tr>
+      <td>Color references</td>
+      <td>Always use hex values from Section 2. Do not approximate or substitute palette colors. If a color is needed outside the palette, request approval from the Brand lead.</td>
+    </tr>
+    <tr>
+      <td>Font references</td>
+      <td>Unna = headlines only. Poppins = all other roles. Do not swap or substitute with system fonts, Inter, Roboto, or similar defaults.</td>
+    </tr>
+    <tr>
+      <td>System naming</td>
+      <td>Brand / visual elements do not rename or alter system names governed by the Messaging doc.</td>
+    </tr>
+    <tr>
+      <td>Logo description</td>
+      <td>The logo mark is a forward chevron / arrow integrated into the letter "o". The wordmark is lowercase. Do not describe or recreate the logo in body copy or headlines.</td>
+    </tr>
+    <tr>
+      <td>Logo reproduction</td>
+      <td>Never attempt to recreate the logo with fonts, emoji, or generated SVG. Always use the approved source SVG assets.</td>
+    </tr>
+    <tr>
+      <td>Visual tone</td>
+      <td>Premium, confident, structured. Not playful, not clinical, not corporate-generic. Informed by the Framework doc brand tone.</td>
+    </tr>
+    <tr>
+      <td>Emphasis pattern</td>
+      <td>When emphasizing a word in a headline, use Unna Italic in Gold. Never use bold, color shifts, or underlines for headline emphasis.</td>
+    </tr>
+    <tr>
+      <td>Do / Do-Not application</td>
+      <td>The Do / Do-Not rules in each section are binding. When generating visuals or components, treat every Do-Not as a hard constraint.</td>
+    </tr>
+    <tr>
+      <td>Unresolved visual questions</td>
+      <td>Photography direction, illustration style, and iconography system are not yet defined. Do not extrapolate rules for these categories — flag them for human decision.</td>
+    </tr>
+    <tr>
+      <td>Conflict resolution</td>
+      <td>If a visual rule appears to conflict with a Messaging or Framework rule, Messaging / Framework wins. Defer to higher-hierarchy docs.</td>
+    </tr>
+    <tr>
+      <td>New elements</td>
+      <td>Do not introduce colors, typefaces, or spacing values outside this document without updating this document first.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ╭──────────────────────── FOOTER ────────────────────────╮ -->
+<footer>
+  <div style="display:flex; align-items:center; gap:14px;">
+    <svg class="footer-logo" viewBox="0 0 618.22 230.61"><use href="#logo-wordmark-white"/></svg>
+    <span>© Opkie · Brand &amp; Style Guide · SSOT v1.0</span>
+  </div>
+  <div>www.opkie.com · Updated 04/17/2026</div>
+</footer>
+
+<script>
+  // Copy-to-clipboard on color cards
+  document.querySelectorAll('.color-card').forEach(card => {
+    card.addEventListener('click', async () => {
+      const hex = card.dataset.hex;
+      try {
+        await navigator.clipboard.writeText(hex);
+        card.classList.add('copied');
+        setTimeout(() => card.classList.remove('copied'), 1400);
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = hex;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(t);
+        card.classList.add('copied');
+        setTimeout(() => card.classList.remove('copied'), 1400);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
